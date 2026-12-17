@@ -1,0 +1,7 @@
+      body { font-family: 'Vazirmatn', sans-serif; background-color: #F8FAF9; color: #1E293B; }
+        .selected-item { border-color: #10B981 !important; background-color: #ECFDF5 !important; color: #065F46 !important; font-weight: bold; }
+        .selected-pain { border-color: #F97316 !important; background-color: #FFF7ED !important; color: #C2410C !important; font-weight: bold; }
+        /* استایل اسلایدر */
+        .slider-container { overflow: hidden; position: relative; }
+        .slider-track { display: flex; transition: transform 0.5s ease-in-out; }
+        .slider-slide { min-width: 100%; box-sizing: border-box; }

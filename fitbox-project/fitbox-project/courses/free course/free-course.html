@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>انتخاب دوره رایگان حرکات اصلاحی | فیت‌باکس</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="../../main.css">
+    <style>
+        @keyframes fc-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+        .fc-rise { animation: fc-rise .45s ease both; }
+        .fc-ring { transition: stroke-dashoffset .6s ease; }
+        .fc-card { transition: box-shadow .25s ease, border-color .25s ease, transform .25s ease; }
+    </style>
+</head>
+<body class="antialiased bg-slate-50 overflow-x-hidden min-h-screen flex flex-col justify-between">
+
+    <!-- ۱. هدر سایت -->
+    <nav class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-slate-100">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex justify-between items-center">
+            <a href="../../main.html" class="flex items-center gap-3 cursor-pointer">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-600 to-emerald-400 flex items-center justify-center text-white font-black text-xl shadow-lg shadow-emerald-500/20">🌱</div>
+                <div>
+                    <span class="text-xl font-black text-slate-800 tracking-tight">فیت‌<span class="text-emerald-500">باکس</span></span>
+                    <span class="block text-[10px] text-slate-400 font-medium -mt-1">سلامت و رژیم هوشمند</span>
+                </div>
+            </a>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-bold text-slate-600">
+                <a href="../../main.html" class="hover:text-emerald-600 transition">صفحه اصلی</a>
+                <a href="../../main.html#courses" class="text-emerald-600 hover:text-emerald-700 transition">دوره‌ها</a>
+                <a href="../../main.html#about" class="hover:text-emerald-600 transition">درباره ما</a>
+                <a href="../../main.html#contact" class="hover:text-emerald-600 transition">ارتباط با ما</a>
+            </div>
+
+            <a href="../../login/login.html" id="user-auth-btn" class="bg-slate-900 hover:bg-emerald-600 text-white px-5 py-2.5 rounded-2xl text-xs md:text-sm font-bold transition shadow-md shadow-slate-900/10 flex items-center gap-2">
+                <span>👤</span>
+                <span>ورود / ثبت‌نام</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- ========================================================== -->
+    <!-- نمای اول: صفحه انتخاب بین ۳ دوره رایگان (ابتدا این نمایش داده می‌شود) -->
+    <!-- ========================================================== -->
+    <section id="course-selection-view" class="max-w-6xl mx-auto px-4 py-12 flex-grow w-full">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-4 py-1.5 rounded-full mb-3 shadow-sm">
+                🎁 ۳ دوره تخصصی کاملاً رایگان
+            </span>
+            <h1 class="text-2xl md:text-4xl font-black text-slate-800 leading-tight">
+                کدام دوره اصلاحی را می‌خواهید شروع کنید؟
+            </h1>
+            <p class="text-slate-500 text-sm mt-3 leading-relaxed">
+                بسته به ناحیه درد یا ناهنجاری بدنی خود، یکی از ۳ دوره زیر را انتخاب کنید تا وارد صفحه اختصاصی تمرینات و ویدیوهای همان دوره شوید.
+            </p>
+        </div>
+
+        <!-- کارت‌های ۳ دوره اینجا ساخته می‌شوند -->
+        <div id="hub-cards-container" class="grid md:grid-cols-3 gap-6"></div>
+    </section>
+
+
+    <!-- ========================================================== -->
+    <!-- نمای دوم: صفحه اختصاصی هر دوره (پس از انتخاب کارت باز می‌شود) -->
+    <!-- ========================================================== -->
+    <div id="course-detail-view" class="hidden flex-grow w-full">
+        
+        <!-- بالای صفحه دوره: مسیر + بنر دوره + دایره پیشرفت -->
+        <header class="max-w-6xl mx-auto px-4 pt-8 pb-2">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <nav aria-label="مسیر صفحه" class="text-xs text-slate-400 flex items-center gap-2">
+                    <a href="../../main.html" class="hover:text-emerald-600 transition">صفحه اصلی</a>
+                    <span>›</span>
+                    <button type="button" onclick="showSelectionHub()" class="hover:text-emerald-600 transition cursor-pointer">انتخاب دوره رایگان</button>
+                    <span>›</span>
+                    <span id="breadcrumb-course-title" class="text-slate-700 font-bold"></span>
+                </nav>
+
+                <button type="button" onclick="showSelectionHub()" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 shadow-sm cursor-pointer">
+                    <span>🔙</span>
+                    <span>تغییر دوره / بازگشت به لیست ۳ دوره</span>
+                </button>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 items-stretch">
+                <!-- کارت عنوان دوره -->
+                <div class="md:col-span-2 bg-white rounded-3xl border border-slate-100 shadow-xl p-6 md:p-8 relative overflow-hidden">
+                    <div class="absolute -left-16 -top-16 w-56 h-56 rounded-full bg-emerald-100/70"></div>
+                    <div class="absolute -left-4 top-24 w-24 h-24 rounded-full bg-orange-100/70"></div>
+                    <div class="relative">
+                        <div class="flex flex-wrap items-center gap-2 mb-4">
+                            <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1.5 rounded-full">🎁 کاملاً رایگان</span>
+                            <span id="course-badge" class="bg-orange-100 text-orange-700 text-xs font-bold px-3 py-1.5 rounded-full"></span>
+                        </div>
+                        <h1 class="text-2xl md:text-4xl font-black text-slate-800 leading-tight mb-3">
+                            <span id="course-icon" class="ml-1"></span><span id="course-title"></span>
+                        </h1>
+                        <p id="course-summary" class="text-slate-600 text-sm md:text-base leading-relaxed max-w-xl mb-5"></p>
+                        <div id="course-chips" class="flex flex-wrap gap-2 text-xs font-bold text-slate-600"></div>
+                    </div>
+                </div>
+
+                <!-- کارت پیشرفت امروز -->
+                <div id="progress-card" class="bg-emerald-600 rounded-3xl p-6 text-white shadow-xl relative overflow-hidden flex flex-col justify-between">
+                    <div class="absolute -right-10 -bottom-10 w-40 h-40 rounded-full bg-white/10"></div>
+                    <div class="relative">
+                        <span class="bg-white/20 text-xs px-3 py-1 rounded-full">پیشرفت امروز شما در این دوره</span>
+                        <div class="flex items-center gap-5 mt-4">
+                            <div class="relative w-24 h-24 shrink-0">
+                                <svg viewBox="0 0 100 100" class="w-24 h-24 -rotate-90">
+                                    <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="10"></circle>
+                                    <circle id="progress-ring" class="fc-ring" cx="50" cy="50" r="42" fill="none" stroke="#fcd34d" stroke-width="10" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="263.9"></circle>
+                                </svg>
+                                <div id="progress-percent" class="absolute inset-0 flex items-center justify-center font-black text-xl">۰٪</div>
+                            </div>
+                            <div>
+                                <div id="progress-count" class="font-black text-2xl leading-tight">۰ از ۵</div>
+                                <div class="text-emerald-100 text-xs mt-1">حرکت انجام شد</div>
+                            </div>
+                        </div>
+                    </div>
+                    <p id="progress-hint" class="relative text-emerald-50 text-xs leading-relaxed mt-5 bg-white/10 rounded-2xl p-3">
+                        هر حرکت را که انجام دادی، دکمه «انجام دادم» را بزن تا پیشرفتت ثبت شود.
+                    </p>
+                </div>
+            </div>
+        </header>
+
+        <!-- نوار جابجایی سریع بین ۳ دوره در بالای تمرینات -->
+        <section class="max-w-6xl mx-auto px-4 pt-6" aria-label="انتخاب سریع دوره">
+            <h2 class="font-bold text-slate-700 text-xs mb-2.5">جابجایی سریع بین دوره‌های رایگان:</h2>
+            <div id="course-tabs" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+        </section>
+
+        <!-- لیست ۵ حرکت دوره انتخاب شده -->
+        <main class="max-w-6xl mx-auto px-4 py-8">
+            <div class="flex flex-wrap items-end justify-between gap-2 mb-5">
+                <div>
+                    <h2 class="text-xl md:text-2xl font-black text-slate-800">🧘‍♂️ حرکات و تمرینات این دوره</h2>
+                    <p class="text-slate-500 text-xs mt-1">به ترتیب انجام بده؛ بین ست‌ها استراحت کن و نفست را حبس نکن.</p>
+                </div>
+            </div>
+
+            <div id="exercise-list" class="space-y-6"></div>
+
+            <!-- پیام پایان تمرین امروز -->
+            <div id="complete-banner" class="hidden mt-6 bg-amber-50 border-2 border-amber-300 rounded-3xl p-6 text-center">
+                <div class="text-4xl mb-2">🎉</div>
+                <h3 class="font-black text-amber-900 text-lg">آفرین! تمام حرکات این دوره برای امروز کامل شد</h3>
+                <p class="text-amber-800 text-sm mt-1">فردا دوباره می‌بینیمت. اگر دوست داری، می‌توانی یکی دیگر از دوره‌های رایگان را هم ببینی.</p>
+                <button type="button" onclick="showSelectionHub()" class="mt-4 bg-amber-500 hover:bg-amber-600 text-white font-bold px-5 py-2.5 rounded-xl text-xs transition cursor-pointer">
+                    مشاهده سایر دوره‌های رایگان
+                </button>
+            </div>
+
+            <!-- هشدار پزشکی -->
+            <p class="mt-6 text-[11px] text-slate-400 leading-relaxed bg-white border border-slate-100 rounded-2xl p-4">
+                ⚠️ این حرکات برای آشنایی و تمرین سبک هستند و جایگزین نظر پزشک یا فیزیوتراپیست نیستند. اگر حین حرکت درد شدید، تیر کشیدن یا بی‌حسی داشتی، تمرین را قطع کن و با پزشک مشورت کن.
+            </p>
+        </main>
+    </div>
+
+    <!-- دعوت به ارتقا به دوره جامع -->
+    <section class="max-w-6xl mx-auto px-4 pb-14 w-full">
+        <div class="bg-slate-900 text-white rounded-3xl p-7 md:p-10 grid md:grid-cols-3 gap-6 items-center shadow-xl relative overflow-hidden">
+            <div class="absolute -left-12 -bottom-12 w-48 h-48 rounded-full bg-emerald-500/10"></div>
+            <div class="md:col-span-2 relative">
+                <span class="bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full">🔥 پرفروش‌ترین</span>
+                <h3 class="font-black text-xl md:text-2xl mt-3 text-emerald-400">حرکات اصلاحی کافی نیست؛ غذایت را هم هوشمند کن!</h3>
+                <p class="text-slate-300 text-sm mt-2 leading-relaxed">با دوره جامع، علاوه بر تمام ویدیوهای ۴ هفته‌ای اصلاحی، هر روز بر اساس مواد داخل یخچالت یک برنامه غذایی رژیمی و اقتصادی می‌گیری.</p>
+            </div>
+            <div class="flex flex-col gap-3 relative">
+                <a href="../../main.html#courses" class="bg-orange-500 hover:bg-orange-600 text-white font-bold px-6 py-3 rounded-2xl text-sm text-center shadow-lg transition">مشاهده دوره جامع 🛒</a>
+                <a href="../../main.html#smart-wizard" class="bg-white/10 hover:bg-white/20 text-white font-bold px-6 py-3 rounded-2xl text-sm text-center transition">تست رایگان مشاور هوشمند 🤖</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- فوتر -->
+    <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-3 gap-8 text-sm">
+            <div>
+                <div class="text-white font-bold text-lg mb-3 flex items-center gap-2">
+                    <span>🌱</span> <span>فیت‌باکس</span>
+                </div>
+                <p class="leading-relaxed text-xs">پلتفرم هوشمند تجارت الکترونیک سلامت؛ ارائه‌دهنده رژیم‌های اقتصادی روزانه بر اساس موجودی منزل و دوره‌های حرکات اصلاحی.</p>
+            </div>
+            <div>
+                <div class="text-white font-bold text-base mb-3">دسترسی سریع</div>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="../../main.html" class="hover:text-white transition">صفحه اصلی</a></li>
+                    <li><a href="../../main.html#courses" class="hover:text-white transition">دوره‌ها</a></li>
+                    <li><a href="../../accdashboard/account-dashboard.html" class="hover:text-white transition">حساب کاربری من</a></li>
+                    <li><a href="../../login/login.html" class="hover:text-white transition">ورود / ثبت‌نام</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="text-white font-bold text-base mb-3">ارتباط با ما</div>
+                <p class="text-xs mb-2">📍 آدرس: تهران، مرکز نوآوری و سلامت دیجیتال</p>
+                <p class="text-xs mb-2">📧 ایمیل پشتیبانی: support@fitbox.ir</p>
+                <p class="text-xs">📞 تلفن تماس: ۰۲۱-۸۸۸۸۸۸۸۸</p>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto px-4 mt-8 pt-6 border-t border-slate-800 text-center text-xs text-slate-500">
+            تمامی حقوق برای پلتفرم هوشمند فیت‌باکس محفوظ است.
+        </div>
+    </footer>
+
+    <!-- لود کردن دیتای دوره‌ها (حتماً مطمئن شو اسم فایل دیتایت در پوشه دقیقاً یکی از این دو باشد) -->
+    <script src="course-data.js"></script>
+    <script src="free-course.js"></script>
+</body>
+</html>

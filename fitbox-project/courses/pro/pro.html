@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل دوره جامع | فیت‌باکس</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="../../main.css">
+    <style>
+        @keyframes pc-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+        .pc-rise { animation: pc-rise .45s ease both; }
+        .pc-card { transition: box-shadow .25s ease, border-color .25s ease, transform .25s ease; }
+        .pc-bar { transition: width .5s ease; }
+        .pc-scroll::-webkit-scrollbar { display: none; }
+        .pc-scroll { scrollbar-width: none; }
+    </style>
+</head>
+<body class="antialiased bg-slate-50 overflow-x-hidden min-h-screen flex flex-col justify-between">
+
+    <!-- هدر سایت -->
+    <nav class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-slate-100">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex justify-between items-center">
+            <a href="../../main.html" class="flex items-center gap-3 cursor-pointer">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-600 to-emerald-400 flex items-center justify-center text-white font-black text-xl shadow-lg shadow-emerald-500/20">🌱</div>
+                <div>
+                    <span class="text-xl font-black text-slate-800 tracking-tight">فیت‌<span class="text-emerald-500">باکس</span></span>
+                    <span class="block text-[10px] text-slate-400 font-medium -mt-1">پنل دوره جامع</span>
+                </div>
+            </a>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-bold text-slate-600">
+                <a href="../../main.html" class="hover:text-emerald-600 transition">صفحه اصلی</a>
+                <a href="../../main.html#smart-wizard" class="hover:text-emerald-600 transition">مشاور هوشمند</a>
+                <a href="../../main.html#courses" class="hover:text-emerald-600 transition">دوره‌ها</a>
+            </div>
+
+            <a href="../../accdashboard/account-dashboard.html" id="user-auth-btn" class="bg-slate-900 hover:bg-emerald-600 text-white px-5 py-2.5 rounded-2xl text-xs md:text-sm font-bold transition shadow-md shadow-slate-900/10 flex items-center gap-2">
+                <span>👤</span>
+                <span>حساب من</span>
+            </a>
+        </div>
+    </nav>
+
+    <div class="flex-grow w-full">
+
+        <!-- ۱. در حال بارگذاری -->
+        <section id="view-loading" class="max-w-6xl mx-auto px-4 py-28 text-center">
+            <div class="text-5xl animate-pulse">🌱</div>
+            <p class="text-slate-500 text-sm mt-4 font-bold">در حال بارگذاری دوره شما...</p>
+        </section>
+
+        <!-- ۲. وارد نشده -->
+        <section id="view-login" class="hidden max-w-xl mx-auto px-4 py-20 text-center">
+            <div class="bg-white rounded-3xl border border-slate-100 shadow-xl p-8 md:p-10">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-100 flex items-center justify-center text-3xl mb-4">🔐</div>
+                <h1 class="text-xl md:text-2xl font-black text-slate-800">برای دیدن دوره وارد شوید</h1>
+                <p class="text-slate-500 text-sm mt-3 leading-relaxed">این صفحه به حساب کاربری شما وصل است. بعد از ورود، اشتراک فعال شما بررسی می‌شود و دوره باز خواهد شد.</p>
+                <a href="../../login/login.html" class="inline-block mt-6 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-8 py-3.5 rounded-2xl text-sm shadow-lg shadow-emerald-600/20 transition">ورود / ثبت‌نام 🚀</a>
+            </div>
+        </section>
+
+        <!-- ۳. اشتراک فعال ندارد: معرفی محتوا + دعوت به خرید -->
+        <section id="view-locked" class="hidden max-w-6xl mx-auto px-4 py-12">
+            <div class="bg-slate-900 text-white rounded-3xl p-8 md:p-12 relative overflow-hidden shadow-xl">
+                <div class="absolute -left-16 -top-16 w-64 h-64 rounded-full bg-emerald-500/10"></div>
+                <div class="absolute -right-10 -bottom-16 w-56 h-56 rounded-full bg-orange-500/10"></div>
+                <div class="relative max-w-2xl">
+                    <span class="bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full">🔒 ویژه دارندگان اشتراک</span>
+                    <h1 class="text-2xl md:text-4xl font-black mt-4 leading-tight">پنل دوره جامع فیت‌باکس <span class="text-emerald-400">هنوز برای شما قفل است</span></h1>
+                    <p class="text-slate-300 text-sm md:text-base mt-4 leading-relaxed">با خرید اشتراک، برنامه‌های غذایی کامل هفتگی و تمرین‌های اصلاحی پیشرفته دقیقاً همین‌جا برایتان باز می‌شود.</p>
+                    <div class="flex flex-wrap gap-3 mt-7">
+                        <a href="../../main.html#courses" class="bg-orange-500 hover:bg-orange-600 text-white font-bold px-7 py-3.5 rounded-2xl text-sm shadow-lg shadow-orange-500/30 transition">مشاهده اشتراک‌ها 🛒</a>
+                        <a href="../free%20course/free-course.html" class="bg-white/10 hover:bg-white/20 text-white font-bold px-6 py-3.5 rounded-2xl text-sm transition">دوره رایگان را ببین</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 mt-8">
+                <div class="bg-white rounded-3xl border border-slate-100 shadow-md p-7">
+                    <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full">🥗 در هر دو اشتراک</span>
+                    <h2 class="font-black text-slate-800 text-lg mt-3">۳ سری برنامه غذایی ۷ روزه</h2>
+                    <ul class="mt-4 space-y-2.5 text-sm text-slate-600">
+                        <li class="flex gap-2"><span>🔥</span><span><b>چربی‌سوزی ملایم</b> (حدود ۱۵۰۰ کالری) با مواد ارزان</span></li>
+                        <li class="flex gap-2"><span>💪</span><span><b>تناسب و حفظ وزن</b> (حدود ۱۷۰۰ کالری)</span></li>
+                        <li class="flex gap-2"><span>🏋️</span><span><b>عضله‌سازی خانگی</b> (حدود ۲۳۰۰ کالری) بدون مکمل</span></li>
+                        <li class="flex gap-2"><span>🛒</span><span>لیست خرید و نکات اجرایی برای هر برنامه</span></li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-3xl border border-slate-100 shadow-md p-7">
+                    <span class="bg-orange-100 text-orange-700 text-xs font-bold px-3 py-1 rounded-full">🔥 فقط دوره جامع</span>
+                    <h2 class="font-black text-slate-800 text-lg mt-3">۳ دوره حرکات اصلاحی پیشرفته</h2>
+                    <ul class="mt-4 space-y-2.5 text-sm text-slate-600">
+                        <li class="flex gap-2"><span>💻</span><span><b>قوز پشت و گردن</b>: Y-T-W، کتاب باز و ...</span></li>
+                        <li class="flex gap-2"><span>🚶‍♂️</span><span><b>گودی کمر و مرکز بدن</b>: Bird Dog، پلانک پهلو و ...</span></li>
+                        <li class="flex gap-2"><span>🦵</span><span><b>زانو و پایین‌تنه</b>: اسکات تک‌پا، Step-Up و ...</span></li>
+                        <li class="flex gap-2"><span>📈</span><span>برنامه پیشرفت ۴ هفته‌ای، تایمر و ثبت پیشرفت روزانه</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ۴. اشتراک فعال: خود پنل -->
+        <div id="view-active" class="hidden">
+
+            <!-- بنر بالا -->
+            <header class="max-w-6xl mx-auto px-4 pt-8">
+                <div class="grid lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 bg-slate-900 text-white rounded-3xl p-7 md:p-9 relative overflow-hidden shadow-xl">
+                        <div class="absolute -left-14 -top-14 w-60 h-60 rounded-full bg-emerald-500/10"></div>
+                        <div class="absolute left-10 bottom-0 w-28 h-28 rounded-full bg-orange-500/10"></div>
+                        <div class="relative">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full">✨ اشتراک فعال</span>
+                                <span id="hero-date" class="bg-white/10 text-slate-200 text-xs font-bold px-3 py-1 rounded-full"></span>
+                            </div>
+                            <h1 class="text-2xl md:text-4xl font-black mt-4 leading-tight"><span id="hero-name"></span>، <span class="text-emerald-400">خوش آمدی!</span></h1>
+                            <p class="text-slate-300 text-sm mt-3 leading-relaxed max-w-xl">برنامه‌های غذایی و تمرین‌های امروزت اینجاست. هر وعده یا حرکت را که انجام دادی تیک بزن تا پیشرفتت ثبت شود.</p>
+                            <div id="hero-subs" class="flex flex-wrap gap-2 mt-5"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-emerald-600 text-white rounded-3xl p-6 shadow-xl relative overflow-hidden flex flex-col justify-between">
+                        <div class="absolute -right-10 -bottom-10 w-40 h-40 rounded-full bg-white/10"></div>
+                        <div class="relative">
+                            <span class="bg-white/20 text-xs px-3 py-1 rounded-full">اعتبار اشتراک</span>
+                            <div class="flex items-end gap-2 mt-4">
+                                <div id="days-left" class="font-black text-5xl leading-none"></div>
+                                <div class="text-emerald-100 text-sm font-bold pb-1">روز باقی‌مانده</div>
+                            </div>
+                            <div class="h-2.5 bg-white/20 rounded-full mt-5 overflow-hidden">
+                                <div id="days-bar" class="pc-bar h-full bg-amber-300 rounded-full" style="width:0%"></div>
+                            </div>
+                            <div id="days-hint" class="text-emerald-50 text-xs mt-3"></div>
+                        </div>
+                        <a href="../../main.html#courses" class="relative mt-5 bg-white/15 hover:bg-white/25 text-white font-bold text-xs text-center py-2.5 rounded-xl transition">تمدید یا خرید اشتراک دیگر</a>
+                    </div>
+                </div>
+
+                <!-- آمار امروز -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-6" id="today-stats"></div>
+            </header>
+
+            <!-- تب‌های اصلی -->
+            <section class="max-w-6xl mx-auto px-4 pt-8">
+                <div id="main-tabs" class="grid grid-cols-2 gap-3 max-w-xl"></div>
+            </section>
+
+            <!-- ======= تب رژیم ======= -->
+            <main id="panel-diet" class="max-w-6xl mx-auto px-4 py-8">
+                <div class="mb-5">
+                    <h2 class="text-xl md:text-2xl font-black text-slate-800">🥗 برنامه‌های غذایی ۷ روزه</h2>
+                    <p class="text-slate-500 text-xs mt-1">یکی از سه سری را انتخاب کن؛ هر زمان خواستی می‌توانی عوضش کنی.</p>
+                </div>
+
+                <div id="diet-program-cards" class="grid md:grid-cols-3 gap-4"></div>
+
+                <div id="diet-detail" class="mt-8"></div>
+            </main>
+
+            <!-- ======= تب حرکات ======= -->
+            <main id="panel-exercise" class="hidden max-w-6xl mx-auto px-4 py-8">
+                <div id="exercise-locked" class="hidden"></div>
+                <div id="exercise-open">
+                    <div class="mb-5">
+                        <h2 class="text-xl md:text-2xl font-black text-slate-800">🏋️ حرکات اصلاحی پیشرفته</h2>
+                        <p class="text-slate-500 text-xs mt-1">هفته‌ای ۳ جلسه کافی است. بین جلسه‌ها حداقل یک روز استراحت بگذار.</p>
+                    </div>
+                    <div id="ex-program-cards" class="grid md:grid-cols-3 gap-4"></div>
+                    <div id="ex-detail" class="mt-8"></div>
+                </div>
+            </main>
+
+            <div class="max-w-6xl mx-auto px-4 pb-10">
+                <p class="text-[11px] text-slate-400 leading-relaxed bg-white border border-slate-100 rounded-2xl p-4">
+                    ⚠️ کالری‌ها و مقدارها تقریبی‌اند و جایگزین نظر پزشک یا متخصص تغذیه نیستند. اگر بیماری زمینه‌ای دارید، باردار هستید یا دارو مصرف می‌کنید قبل از شروع با پزشک مشورت کنید.
+                    اگر حین حرکت درد شدید، تیر کشیدن یا بی‌حسی داشتید، تمرین را قطع کنید و با پزشک یا فیزیوتراپیست مشورت کنید.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="text-white font-bold flex items-center gap-2"><span>🌱</span><span>فیت‌باکس</span></div>
+            <div class="flex gap-5">
+                <a href="../../main.html" class="hover:text-white transition">صفحه اصلی</a>
+                <a href="../../accdashboard/account-dashboard.html" class="hover:text-white transition">حساب کاربری من</a>
+                <a href="../../main.html#contact" class="hover:text-white transition">پشتیبانی</a>
+            </div>
+            <div class="text-slate-500">تمامی حقوق برای پلتفرم هوشمند فیت‌باکس محفوظ است.</div>
+        </div>
+    </footer>
+
+    <script src="pro.js"></script>
+</body>
+</html>

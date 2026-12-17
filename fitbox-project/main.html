@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فیت‌باکس | پلتفرم هوشمند رژیم اقتصادی و حرکات اصلاحی</title>
+    <!-- لود کردن Tailwind CSS و فونت وزیرمتن -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="main.css">
+</head>
+<body class="antialiased overflow-x-hidden">
+
+    <!-- ۱. هدر استاندارد و مدرن (Navbar) -->
+    <nav class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-slate-100">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex justify-between items-center">
+            
+            <!-- لوگوی سایت -->
+            <a href="main.html" class="flex items-center space-x-3 space-x-reverse cursor-pointer">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-600 to-emerald-400 flex items-center justify-center text-white font-black text-xl shadow-lg shadow-emerald-500/20">🌱</div>
+                <div>
+                    <span class="text-xl font-black text-slate-800 tracking-tight">فیت‌<span class="text-emerald-500">باکس</span></span>
+                    <span class="block text-[10px] text-slate-400 font-medium -mt-1">سلامت و رژیم هوشمند</span>
+                </div>
+            </a>
+
+            <!-- منوی اصلی هدر -->
+            <div class="hidden md:flex items-center space-x-8 space-x-reverse text-sm font-bold text-slate-600">
+                <a href="main.html" class="text-emerald-600 hover:text-emerald-700 transition">صفحه اصلی</a>
+                <a href="#courses" class="hover:text-emerald-600 transition">دوره‌ها</a>
+                <a href="#about" class="hover:text-emerald-600 transition">درباره ما</a>
+                <a href="#contact" class="hover:text-emerald-600 transition">ارتباط با ما</a>
+            </div>
+
+            <!-- دکمه بازکننده سبد خرید کشویی و دکمه هوشمند اکانت/ورود -->
+            <div class="flex items-center space-x-3 space-x-reverse">
+                <button onclick="toggleCartDrawer()" class="relative bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-600 p-2.5 rounded-2xl border border-slate-200 transition flex items-center justify-center cursor-pointer" title="مشاهده سبد خرید">
+                    🛒 <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-orange-500 text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-md">۰</span>
+                </button>
+                <a href="./login/login.html" id="user-auth-btn" class="bg-slate-900 hover:bg-emerald-600 text-white px-5 py-2.5 rounded-2xl text-xs md:text-sm font-bold transition shadow-md shadow-slate-900/10 flex items-center gap-2">
+                    <span>👤</span>
+                    <span>ورود / ثبت‌نام</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ۲. بخش اصلی (Hero Section) -->
+    <header class="max-w-6xl mx-auto px-4 py-12 md:py-16 grid md:grid-cols-2 gap-10 items-center">
+        <div>
+            <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1.5 rounded-full mb-4">
+                ✨ پلتفرم جامع سلامت، رژیم و حرکات اصلاحی
+            </span>
+            <h1 class="text-3xl md:text-5xl font-black text-slate-800 leading-tight mb-6">
+                تناسب اندام و رفع دردهای بدنی، <span class="text-emerald-600">با موجودی یخچال خودت!</span>
+            </h1>
+            <p class="text-slate-600 text-base md:text-lg mb-8 leading-relaxed">
+                دیگر نیازی به هزینه‌های سنگین و مواد غذایی دست‌نیافتنی نیست. هوش مصنوعی ما هر روز بر اساس مواد داخل خانه‌تان، یک برنامه رژیمی جدید و حرکات اصلاحی اختصاصی می‌سازد.
+            </p>
+            <div class="flex flex-wrap gap-4">
+                <a href="#smart-wizard" class="bg-orange-500 hover:bg-orange-600 text-white px-7 py-3.5 rounded-2xl font-bold shadow-lg shadow-orange-500/30 transition transform hover:-translate-y-0.5">
+                    🚀 شروع طراحی برنامه
+                </a>
+                <a href="#courses" class="bg-white border-2 border-slate-200 hover:border-emerald-500 text-slate-700 px-6 py-3.5 rounded-2xl font-bold transition">
+                    مشاهده دوره‌ها
+                </a>
+            </div>
+        </div>
+
+        <!-- کارت گرافیکی سمت چپ -->
+        <div class="bg-emerald-600 p-6 rounded-3xl shadow-xl text-white relative overflow-hidden">
+            <div class="flex justify-between items-start mb-4">
+                <div>
+                    <span class="bg-white/20 text-xs px-3 py-1 rounded-full">پیشنهاد هوش مصنوعی امروز</span>
+                    <h3 class="font-black text-xl mt-2">بشقاب مرغ و سبزیجات رژیمی</h3>
+                    <p class="text-emerald-100 text-xs mt-1">تولید شده با مواد موجود در منزل شما</p>
+                </div>
+                <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center text-2xl shadow-md">🥗</div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 bg-white/15 p-3 rounded-2xl text-center text-xs backdrop-blur-sm">
+                <div>
+                    <div class="text-emerald-100">کالری</div>
+                    <div class="font-black text-sm mt-0.5">۳۸۰ kcal</div>
+                </div>
+                <div class="border-x border-white/20">
+                    <div class="text-emerald-100">پروتئین</div>
+                    <div class="font-black text-sm mt-0.5 text-amber-300">۳۲ گرم</div>
+                </div>
+                <div>
+                    <div class="text-emerald-100">حرکت اصلاحی</div>
+                    <div class="font-black text-sm mt-0.5">۱۵ دقیقه</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ۳. بخش اسلایدر مدرن (Image Slider) زیر هیرو -->
+    <section class="max-w-6xl mx-auto px-4 py-4">
+        <div class="slider-container bg-slate-900 rounded-3xl shadow-xl overflow-hidden relative text-white">
+            <div class="slider-track" id="sliderTrack">
+                
+                <!-- اسلاید اول -->
+                <div class="slider-slide p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6 bg-gradient-to-r from-emerald-900 to-slate-900">
+                    <div class="max-w-lg">
+                        <span class="bg-emerald-500/30 text-emerald-300 text-xs font-bold px-3 py-1 rounded-full border border-emerald-500/30">جشنواره تخفیف‌های ویژه</span>
+                        <h2 class="text-2xl md:text-3xl font-black mt-3">۳۰٪ تخفیف روی دوره‌های ترکیبی رژیم و حرکات اصلاحی</h2>
+                        <p class="text-slate-300 text-xs md:text-sm mt-2">با کد تخفیف FIT30 در سبد خرید، هم تناسب اندام با غذاهای خانگی داشته باشید و هم اصلاح قوز پشت.</p>
+                    </div>
+                    <a href="#courses" class="bg-orange-500 hover:bg-orange-600 text-white font-bold px-6 py-3 rounded-2xl text-sm shadow-lg whitespace-nowrap transition">مشاهده دوره‌ها 🔥</a>
+                </div>
+
+                <!-- اسلاید دوم -->
+                <div class="slider-slide p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6 bg-gradient-to-r from-teal-900 to-slate-900">
+                    <div class="max-w-lg">
+                        <span class="bg-teal-500/30 text-teal-300 text-xs font-bold px-3 py-1 rounded-full border border-teal-500/30">برنامه پویا و غیرتکراری</span>
+                        <h2 class="text-2xl md:text-3xl font-black mt-3">پیشنهاد غذای متفاوت برای هر روز هفته!</h2>
+                        <p class="text-slate-300 text-xs md:text-sm mt-2">هر روز موادی که در یخچال دارید را تیک بزنید تا هوش مصنوعی بهترین دستور پخت رژیمی همان روز را به شما بدهد.</p>
+                    </div>
+                    <a href="#smart-wizard" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-3 rounded-2xl text-sm shadow-lg whitespace-nowrap transition">تست رایگان هوش مصنوعی 🚀</a>
+                </div>
+
+                <!-- اسلاید سوم -->
+                <div class="slider-slide p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6 bg-gradient-to-r from-amber-900 to-slate-900">
+                    <div class="max-w-lg">
+                        <span class="bg-amber-500/30 text-amber-300 text-xs font-bold px-3 py-1 rounded-full border border-amber-500/30">ویژه دانشجویان و پشت‌میزنشین‌ها</span>
+                        <h2 class="text-2xl md:text-3xl font-black mt-3">خداحافظی با گردن‌درد و قوز پشت با روزی ۱۵ دقیقه</h2>
+                        <p class="text-slate-300 text-xs md:text-sm mt-2">تمامی حرکات اصلاحی بدون نیاز به هیچ‌گونه تجهیزات باشگاهی و کاملاً قابل اجرا در اتاق خواب شما هستند.</p>
+                    </div>
+                    <a href="#courses" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold px-6 py-3 rounded-2xl text-sm shadow-lg whitespace-nowrap transition">شروع دوره اصلاحی 🧘‍♂️</a>
+                </div>
+
+            </div>
+
+            <!-- دکمه‌های کنترل اسلایدر -->
+            <button onclick="prevSlide()" class="absolute right-3 top-1/2 -translate-y-1/2 bg-white/10 hover:bg-white/30 backdrop-blur-sm text-white w-9 h-9 rounded-full flex items-center justify-center transition cursor-pointer">❮</button>
+            <button onclick="nextSlide()" class="absolute left-3 top-1/2 -translate-y-1/2 bg-white/10 hover:bg-white/30 backdrop-blur-sm text-white w-9 h-9 rounded-full flex items-center justify-center transition cursor-pointer">❯</button>
+        </div>
+    </section>
+
+    <!-- ۴. بخش تعاملی انتخاب موجودی یخچال و دردهای بدنی -->
+    <section id="smart-wizard" class="max-w-4xl mx-auto px-4 py-12">
+        <div class="bg-white rounded-3xl shadow-xl border border-slate-100 p-6 md:p-10">
+            <div class="text-center mb-8">
+                <span class="bg-emerald-100 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full">امکانات رایگان اولیه</span>
+                <h2 class="text-2xl font-black text-slate-800 mt-2">🤖 مشاور هوشمند برنامه روزانه</h2>
+                <p class="text-slate-500 text-sm mt-2">مواد غذایی موجود در خانه و ناحیه درد خود را انتخاب کنید تا رسپی‌های متناسب ساخته شوند</p>
+            </div>
+
+            <!-- ۱. مواد داخل یخچال -->
+            <div class="mb-8">
+                <label class="block font-bold text-slate-700 mb-3 text-sm">۱. امروز چه مواد غذایی در منزل دارید؟ (چند مورد را انتخاب کنید)</label>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="ingredients-list">
+                    <button data-ingredient="egg" onclick="toggleSelection(this, 'selected-item')" class="border-2 border-slate-200 rounded-xl p-3 text-sm text-slate-600 transition flex items-center justify-center gap-2 cursor-pointer">🥚 تخم‌مرغ</button>
+                    <button data-ingredient="chicken" onclick="toggleSelection(this, 'selected-item')" class="selected-item border-2 border-slate-200 rounded-xl p-3 text-sm text-slate-600 transition flex items-center justify-center gap-2 cursor-pointer">🍗 سینه مرغ</button>
+                    <button data-ingredient="potato" onclick="toggleSelection(this, 'selected-item')" class="border-2 border-slate-200 rounded-xl p-3 text-sm text-slate-600 transition flex items-center justify-center gap-2 cursor-pointer">🥔 سیب‌زمینی</button>
+                    <button data-ingredient="lentil" onclick="toggleSelection(this, 'selected-item')" class="border-2 border-slate-200 rounded-xl p-3 text-sm text-slate-600 transition flex items-center justify-center gap-2 cursor-pointer">🥣 عدس و حبوبات</button>
+                    <button data-ingredient="tomato" onclick="toggleSelection(this, 'selected-item')" class="border-2 border-slate-200 rounded-xl p-3 text-sm text-slate-600 transition flex items-center justify-center gap-2 cursor-pointer">🍅 گوجه و خیار</button>
+                    <button data-ingredient="rice" onclick="toggleSelection(this, 'selected-item')" class="selected-item border-2 border-slate-200 rounded-xl p-3 text-sm text-slate-600 transition flex items-center justify-center gap-2 cursor-pointer">🍚 برنج ایرانی</button>
+                    <button data-ingredient="mushroom" onclick="toggleSelection(this, 'selected-item')" class="border-2 border-slate-200 rounded-xl p-3 text-sm text-slate-600 transition flex items-center justify-center gap-2 cursor-pointer">🍄 قارچ و اسفناج</button>
+                    <button data-ingredient="cheese" onclick="toggleSelection(this, 'selected-item')" class="border-2 border-slate-200 rounded-xl p-3 text-sm text-slate-600 transition flex items-center justify-center gap-2 cursor-pointer">🧀 پنیر و گردو</button>
+                </div>
+                <div class="grid grid-cols-2 gap-3 mt-3">
+                    <button id="scan-camera-btn" onclick="openCameraScan()" class="border-2 border-dashed border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold rounded-xl p-3 text-sm transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">📷 باز کردن دوربین</button>
+                    <button id="scan-gallery-btn" onclick="openGalleryPicker()" class="border-2 border-dashed border-orange-300 bg-orange-50 hover:bg-orange-100 text-orange-700 font-bold rounded-xl p-3 text-sm transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">🖼️ آپلود عکس از گالری</button>
+                </div>
+                <p id="scan-status" class="hidden mt-3 bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-bold rounded-xl p-3 text-center animate-pulse">🔍 در حال تشخیص مواد داخل عکس...</p>
+                <!-- انتخاب عکس از گالری / فایل -->
+                <input type="file" id="fridge-gallery-input" accept="image/*" class="hidden" onchange="handleFridgePhoto(event)">
+                <!-- جایگزین دوربین: روی موبایل اگر دسترسی دوربین داده نشد، برنامه دوربین خود گوشی باز می‌شود -->
+                <input type="file" id="fridge-camera-input" accept="image/*" capture="environment" class="hidden" onchange="handleFridgePhoto(event)">
+                <div class="mt-3 flex gap-2">
+                    <input id="manual-ingredient-input" type="text" onkeydown="if(event.key==='Enter'){event.preventDefault();addManualIngredients();}" placeholder="یا تایپ کنید چه دارید... (مثلاً: مرغ، قارچ، پنیر)" class="flex-1 border-2 border-slate-200 focus:border-emerald-400 outline-none rounded-xl px-3 py-2.5 text-sm text-slate-700 transition">
+                    <button onclick="addManualIngredients()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl px-5 text-sm transition cursor-pointer">➕ افزودن</button>
+                </div>
+                <div id="custom-ingredients" class="mt-3 flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- ۲. ناهنجاری بدنی -->
+            <div class="mb-8">
+                <label class="block font-bold text-slate-700 mb-3 text-sm">۲. کدام ناحیه نیاز به حرکات اصلاحی دارد؟</label>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="pain-list">
+                    <button data-pain="neck" onclick="selectSinglePain(this)" class="selected-pain border-2 border-slate-200 rounded-xl p-3.5 text-sm text-slate-600 transition text-right cursor-pointer">
+                        <div class="font-bold">💻 قوز پشت و گردن درد</div>
+                        <div class="text-xs opacity-75 mt-1">مخصوص پشت‌میزنشین‌ها</div>
+                    </button>
+                    <button data-pain="back" onclick="selectSinglePain(this)" class="border-2 border-slate-200 rounded-xl p-3.5 text-sm text-slate-600 transition text-right cursor-pointer">
+                        <div class="font-bold">🚶‍♂️ گودی کمر و ضعف شکم</div>
+                        <div class="text-xs opacity-75 mt-1">اصلاح فرم ستون فقرات</div>
+                    </button>
+                    <button data-pain="knee" onclick="selectSinglePain(this)" class="border-2 border-slate-200 rounded-xl p-3.5 text-sm text-slate-600 transition text-right cursor-pointer">
+                        <div class="font-bold">🦵 زانو درد و پای پرانتزی</div>
+                        <div class="text-xs opacity-75 mt-1">تقویت مفاصل</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- دکمه پردازش متصل به تابع جاوااسکریپت -->
+            <button onclick="generateSmartPlan()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 rounded-2xl shadow-lg shadow-emerald-600/20 transition text-lg cursor-pointer">
+                ✨ جستجوی رسپی‌های رژیمی و برنامه امروز
+            </button>
+
+            <!-- بخش نمایش داینامیک رسپی‌ها -->
+            <div id="ai-result" class="hidden mt-8 border-t-2 border-dashed border-slate-200 pt-6">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="bg-emerald-600 text-white text-xs px-3 py-1 rounded-full font-bold">🎁 رسپی‌های پیشنهادی بر اساس یخچال شما</span>
+                </div>
+
+                <div id="recipes-container" class="grid md:grid-cols-2 gap-4 mb-5"></div>
+                <div id="exercise-suggestion" class="bg-orange-50 border border-orange-200 rounded-2xl p-4 mb-6 text-sm text-orange-950"></div>
+
+                <!-- باکس قفل فروشگاهی (متصل به سبد خرید کشویی) -->
+                <div class="bg-slate-900 text-white rounded-2xl p-6 text-center shadow-xl">
+                    <div class="text-2xl mb-2">🔒</div>
+                    <h3 class="font-bold text-lg mb-1">قفل امکانات پیشرفته و برنامه ۳۰ روزه را باز کنید!</h3>
+                    <p class="text-slate-300 text-xs mb-4">دریافت برنامه غذایی متفاوت برای هر روز (صبحانه، ناهار، شام) + ویدیوهای کامل حرکات اصلاحی</p>
+                    <button id="pro-purchase-hero" onclick="addToCart('combo-pack', 'دوره جامع رژیم + حرکات اصلاحی', 99000, '🔥')" class="bg-orange-500 hover:bg-orange-600 text-white font-bold px-8 py-3 rounded-xl shadow-lg transition cursor-pointer">
+                        🛒 افزودن اشتراک ویژه به سبد خرید (۹۹,۰۰۰ تومان)
+                    </button>
+                    <a id="pro-enter-hero" href="courses/pro/pro.html" class="hidden inline-block bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-8 py-3 rounded-xl shadow-lg transition">ورود به دوره 👈</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ۵. بخش دوره‌ها (Courses) -->
+    <section id="courses" class="max-w-6xl mx-auto px-4 py-12">
+        <div class="text-center mb-10">
+            <h2 class="text-2xl md:text-3xl font-black text-slate-800">📦 دوره‌ها و پکیج‌های تخصصی</h2>
+            <p class="text-slate-500 text-sm mt-2">از دوره رایگان ما شروع کنید یا مستقیماً اشتراک ویژه ۳۰ روزه را به سبد خرید اضافه نمایید</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+            
+            <!-- دوره ۱: دوره رایگان حرکات اصلاحی -->
+            <div onclick="window.location.href='free-course.html'" class="bg-white hover:border-emerald-500 rounded-3xl p-7 shadow-md border-2 border-emerald-200 flex flex-col justify-between cursor-pointer transition transform hover:-translate-y-1">
+                <div>
+                    <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full">🎁 کاملاً رایگان</span>
+                    <h3 class="font-black text-lg mt-4 text-slate-800">دوره رایگان حرکات ترکیبی قوز و گودی کمر</h3>
+                    <p class="text-slate-500 text-xs mt-3 leading-relaxed">شامل ۵ حرکت اصلاحی بسیار آسان و استاندارد بدون نیاز به تجهیزات که در هر مکانی قابل اجراست.</p>
+                </div>
+                <div class="mt-8 pt-5 border-t border-slate-100 flex justify-between items-center">
+                    <span class="font-black text-emerald-600 text-lg">رایگان!</span>
+                    <a href="courses/free course/free-course.html" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs transition shadow-md">شروع دوره رایگان 👈</a>
+                </div>
+            </div>
+
+            <!-- دوره ۲ (ویژه) -->
+            <div class="bg-slate-900 text-white rounded-3xl p-7 shadow-xl border-2 border-orange-500 flex flex-col justify-between transform md:-translate-y-2">
+                <div>
+                    <span class="bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full">🔥 پرفروش‌ترین (پکیج کامل)</span>
+                    <h3 class="font-black text-lg mt-4 text-emerald-400">دوره جامع رژیم + حرکات اصلاحی</h3>
+                    <p class="text-slate-300 text-xs mt-3 leading-relaxed">دسترسی کامل به هوش مصنوعی تغذیه روزانه + تمامی ویدیوهای اصلاح قوز پشت، گردن‌درد و گودی کمر.</p>
+                </div>
+                <div class="mt-8 pt-5 border-t border-slate-800 flex justify-between items-center">
+                    <div>
+                        <span class="text-slate-400 line-through text-xs block">۱۴۰,۰۰۰ تومان</span>
+                        <span class="font-black text-amber-400 text-lg">۹۹,۰۰۰ <span class="text-xs font-normal">تومان</span></span>
+                    </div>
+                    <button id="pro-purchase-card" onclick="addToCart('combo-pack', 'دوره جامع رژیم + حرکات اصلاحی', 99000, '🔥')" class="bg-orange-500 hover:bg-orange-600 text-white font-bold px-5 py-2.5 rounded-xl text-xs transition cursor-pointer shadow-lg">افزودن به سبد 🛒</button>
+                    <a id="pro-enter-card" href="courses/pro/pro.html" class="hidden bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2.5 rounded-xl text-xs transition shadow-lg">ورود به دوره 👈</a>
+                </div>
+            </div>
+
+            <!-- دوره ۳ -->
+            <div class="bg-white rounded-3xl p-7 shadow-md border border-slate-200 flex flex-col justify-between">
+                <div>
+                    <span class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full">رژیم پویا</span>
+                    <h3 class="font-black text-lg mt-4 text-slate-800">اشتراک ۳۰ روزه رژیم هوشمند</h3>
+                    <p class="text-slate-500 text-xs mt-3 leading-relaxed">پیشنهاد غذاهای جدید و غیرتکراری در هر روز بر اساس موادی که در خانه دارید + محاسبه دقیق کالری.</p>
+                </div>
+                <div class="mt-8 pt-5 border-t border-slate-100 flex justify-between items-center">
+                    <span class="font-black text-slate-800 text-lg">۵۹,۰۰۰ <span class="text-xs font-normal text-slate-500">تومان</span></span>
+                  <button onclick="showComingSoon()"
+    class="bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 font-bold px-4 py-2.5 rounded-xl text-xs transition cursor-pointer border border-emerald-200">
+    به‌زودی
+</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ۶. بخش درباره ما (About Us) -->
+    <section id="about" class="max-w-6xl mx-auto px-4 py-12">
+        <div class="bg-emerald-900 text-white rounded-3xl p-8 md:p-12 grid md:grid-cols-2 gap-8 items-center shadow-lg">
+            <div>
+                <span class="bg-emerald-700 text-emerald-200 text-xs font-bold px-3 py-1 rounded-full">درباره فیت‌باکس</span>
+                <h2 class="text-2xl md:text-3xl font-black mt-3">چرا فیت‌باکس را طراحی کردیم؟</h2>
+                <p class="text-emerald-100 text-sm mt-4 leading-relaxed">
+                    بسیاری از افراد به خاطر هزینه‌های بالای مواد غذایی رژیمی یا نداشتن وقت برای باشگاه، قید تناسب اندام و سلامت ستون فقرات خود را می‌زنند. ما در فیت‌باکس با ترکیب **هوش مصنوعی** و **اصول علمی تغذیه و تربیت‌بدنی**، پلتفرمی ساخته‌ایم که با هر بودجه‌ای و دقیقاً با همان موادی که در یخچال خانه دارید، هر روز یک برنامه غذایی تازه و تمرینات اصلاحی خانگی به شما ارائه می‌دهد.
+                </p>
+            </div>
+            <div class="grid grid-cols-2 gap-4 text-center">
+                <div class="bg-white/10 p-5 rounded-2xl backdrop-blur-sm">
+                    <div class="text-3xl font-black text-amber-400">+۱,۵۰۰</div>
+                    <div class="text-xs text-emerald-100 mt-1">برنامه هوشمند تولید شده</div>
+                </div>
+                <div class="bg-white/10 p-5 rounded-2xl backdrop-blur-sm">
+                    <div class="text-3xl font-black text-emerald-300">۶۰٪</div>
+                    <div class="text-xs text-emerald-100 mt-1">کاهش هزینه‌های رژیم</div>
+                </div>
+                <div class="bg-white/10 p-5 rounded-2xl backdrop-blur-sm">
+                    <div class="text-3xl font-black text-white">۱۵ دقیقه</div>
+                    <div class="text-xs text-emerald-100 mt-1">تمرین اصلاحی روزانه در منزل</div>
+                </div>
+                <div class="bg-white/10 p-5 rounded-2xl backdrop-blur-sm">
+                    <div class="text-3xl font-black text-orange-400">۱۰۰٪</div>
+                    <div class="text-xs text-emerald-100 mt-1">تنوع غذایی روزانه</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ۷. فوتر و بخش ارتباط با ما (Contact Us) -->
+    <footer id="contact" class="bg-slate-900 text-slate-400 py-12 mt-12 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-3 gap-8 text-sm">
+            <div>
+                <div class="text-white font-bold text-lg mb-3 flex items-center gap-2">
+                    <span>🌱</span> <span>فیت‌باکس</span>
+                </div>
+                <p class="leading-relaxed text-xs">پلتفرم هوشمند تجارت الکترونیک سلامت؛ ارائه‌دهنده رژیم‌های اقتصادی روزانه بر اساس موجودی منزل و دوره‌های حرکات اصلاحی.</p>
+            </div>
+            <div>
+                <div class="text-white font-bold text-base mb-3">دسترسی سریع</div>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="main.html" class="hover:text-white transition">صفحه اصلی</a></li>
+                    <li><a href="#courses" class="hover:text-white transition">دوره‌ها</a></li>
+                    <li><a href="accdashboard/account-dashboard.html" class="hover:text-white transition">حساب کاربری من</a></li>
+                    <li><a href="login/login.html" class="hover:text-white transition">ورود / ثبت‌نام</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="text-white font-bold text-base mb-3">ارتباط با ما</div>
+                <p class="text-xs mb-2">📍 آدرس: تهران، مرکز نوآوری و سلامت دیجیتال</p>
+                <p class="text-xs mb-2">📧 ایمیل پشتیبانی: support@fitbox.ir</p>
+                <p class="text-xs">📞 تلفن تماس: ۰۲۱-۸۸۸۸۸۸۸۸</p>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto px-4 mt-8 pt-6 border-t border-slate-800 text-center text-xs text-slate-500">
+            تمامی حقوق برای پلتفرم هوشمند فیت‌باکس محفوظ است.
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- ۸. پنل کشویی سبد خرید از کنار صفحه (Slide-over Cart Drawer) -->
+    <!-- ========================================================= -->
+    <div id="cart-backdrop" onclick="toggleCartDrawer()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+
+    <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between">
+        <div class="p-5 border-b border-slate-100 flex justify-between items-center bg-slate-50/70">
+            <div class="flex items-center gap-2.5">
+                <span class="text-2xl">🛒</span>
+                <div>
+                    <h3 class="font-black text-slate-800 text-base">سبد خرید شما</h3>
+                    <span id="drawer-count-subtitle" class="text-[11px] text-slate-400 font-medium">۰ دوره انتخاب شده</span>
+                </div>
+            </div>
+            <button onclick="toggleCartDrawer()" class="w-9 h-9 rounded-xl bg-white border border-slate-200 hover:bg-rose-50 hover:text-rose-500 hover:border-rose-200 flex items-center justify-center text-slate-500 transition cursor-pointer" title="بستن">
+                ✕
+            </button>
+        </div>
+
+        <div id="drawer-items-list" class="p-5 flex-grow overflow-y-auto space-y-3"></div>
+
+        <div id="drawer-footer" class="p-5 border-t border-slate-100 bg-slate-50/80 space-y-4">
+            <div class="flex justify-between items-center">
+                <span class="text-xs font-bold text-slate-600">مبلغ قابل پرداخت:</span>
+                <span id="drawer-total-price" class="text-lg font-black text-emerald-600">۰ تومان</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+                <a href="cart.html" class="bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 rounded-xl text-xs text-center transition shadow-md flex items-center justify-center gap-1.5">
+                    <span>🧾</span>
+                    <span>صفحه تسویه و کد تخفیف</span>
+                </a>
+                <button onclick="quickCheckoutFromDrawer()" class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-3.5 rounded-xl text-xs transition shadow-lg shadow-orange-500/25 cursor-pointer flex items-center justify-center gap-1.5">
+                    <span>💳</span>
+                    <span>پرداخت سریع</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- پاپ‌آپ (Toast) اعلان کوچک -->
+    <div id="toast-box" class="fixed bottom-5 right-5 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300 z-50">
+        <span class="text-xl">✅</span>
+        <div>
+            <div id="toast-title" class="text-xs font-bold text-emerald-400">به سبد خرید اضافه شد!</div>
+            <div class="text-[11px] text-slate-300">سبد خرید شما به‌روزرسانی شد</div>
+        </div>
+    </div>
+
+    <!-- لینک به فایل جاوااسکریپت -->
+    <script src="main.js"></script>
+
+    <!-- پنجره دوربین زنده برای اسکن یخچال -->
+    <div id="camera-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-4 w-full max-w-md shadow-2xl">
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="font-black text-slate-800 text-sm">📷 مواد داخل یخچال را جلوی دوربین بگیرید</h3>
+                <button onclick="closeCameraModal()" class="text-slate-400 hover:text-rose-500 text-lg cursor-pointer" title="بستن">✕</button>
+            </div>
+            <video id="camera-video" autoplay playsinline muted class="w-full rounded-2xl bg-black object-cover" style="aspect-ratio: 4 / 3;"></video>
+            <div class="flex gap-2 mt-3">
+                <button onclick="captureFromCamera()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl py-3 text-sm transition cursor-pointer">📸 گرفتن عکس و تشخیص مواد</button>
+                <button onclick="closeCameraModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold rounded-xl px-4 text-sm transition cursor-pointer">انصراف</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
