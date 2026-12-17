@@ -18,7 +18,7 @@
     return originalFetch.call(this, url, options);
   };
 })();
-const API_BASE = 'http://127.0.0.1:8000';
+const API_BASE = 'https://fitbox.pythonanywhere.com';
 const MAIN_PAGE = '../main.html';
 const DASHBOARD_PAGE = '../accdashboard/account-dashboard.html';
 
