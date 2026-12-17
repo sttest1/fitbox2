@@ -1,6 +1,23 @@
 // ==========================================
 // ۱. مدیریت اسلایدر بالای صفحه
 // ==========================================
+(function () {
+  const API_BASE = "https://fitbox.pythonanywhere.com";
+  const originalFetch = window.fetch;
+  window.fetch = function (url, options) {
+    if (typeof url === "string") {
+      if (url.startsWith("/api/")) {
+        url = API_BASE + url;
+      } else if (url.startsWith("http://localhost:8000")) {
+        url = url.replace("http://localhost:8000", API_BASE);
+      } else if (url.startsWith("http://127.0.0.1:8000")) {
+        url = url.replace("http://127.0.0.1:8000", API_BASE);
+      }
+    }
+    return originalFetch.call(this, url, options);
+  };
+})();
+
 let currentSlide = 0;
 const totalSlides = 3;
 const track = document.getElementById('sliderTrack');
