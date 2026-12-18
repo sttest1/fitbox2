@@ -18,7 +18,7 @@ const API_BASE = 'https://fitbox.pythonanywhere.com';
     return originalFetch.call(this, url, options);
   };
 })();
-const API_BASE = 'http://127.0.0.1:8000';
+
 const LOGIN_PAGE = '../login/login.html';
 const MAIN_PAGE = '../main.html';
 
