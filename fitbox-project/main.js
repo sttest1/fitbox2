@@ -1,6 +1,7 @@
 // ==========================================
 // ۱. مدیریت اسلایدر بالای صفحه
 // ==========================================
+const API_BASE = 'https://fitbox.pythonanywhere.com';
 (function () {
   const API_BASE = "https://fitbox.pythonanywhere.com";
   const originalFetch = window.fetch;
