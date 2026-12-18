@@ -1,6 +1,7 @@
 // ==========================================
 // تنظیمات (مسیرها نسبت به accdashboard/account-dashboard.html)
 // ==========================================
+const API_BASE = 'https://fitbox.pythonanywhere.com';
 (function () {
   const API_BASE = "https://fitbox.pythonanywhere.com";
   const originalFetch = window.fetch;
