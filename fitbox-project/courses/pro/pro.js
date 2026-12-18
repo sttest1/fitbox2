@@ -3,7 +3,7 @@
 // محتوا از سرور (/api/paid-course) می‌آید و فقط برای اشتراک فعال داده می‌شود.
 // مسیرها نسبت به courses/pro/pro.html هستند.
 // ==========================================
-const API_BASE = 'http://127.0.0.1:8000';
+const API_BASE = 'https://fitbox.pythonanywhere.com';
 const LOGIN_URL = '../../login/login.html';
 const RING_KEY = 'fitbox_paid_progress';
 
