@@ -12,34 +12,30 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const $ = id => document.getElementById(id);
 
 // ---------- وضعیت صفحه ----------
-let data = null;
+let data = null;                 // پاسخ سرور
 const ui = { tab: 'diet', dietId: null, dietDay: 0, exId: null };
 
 // روز هفته به‌ترتیب ایرانی: شنبه = ۰ ... جمعه = ۶
 const todayIdx = (new Date().getDay() + 1) % 7;
 
-// ---------- ثبت پیشرفت روزانه ----------
+// ---------- ثبت پیشرفت روزانه (در مرورگر، جدا برای هر کاربر) ----------
 function todayStr() {
     const d = new Date();
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 }
-
 function progressKey() {
     let email = '';
     try { email = localStorage.getItem('fitbox_email') || ''; } catch (e) {}
     return RING_KEY + ':' + email;
 }
-
 function loadProgress() {
     try {
         const p = JSON.parse(localStorage.getItem(progressKey()));
         if (p && p.date === todayStr()) return p;
     } catch (e) {}
-    return { date: todayStr(), meals: {}, ex: {} };
+    return { date: todayStr(), meals: {}, ex: {} };   // هر روز از نو شروع می‌شود
 }
-
 let progress = loadProgress();
-
 function saveProgress() {
     try { localStorage.setItem(progressKey(), JSON.stringify(progress)); } catch (e) {}
 }
@@ -65,9 +61,7 @@ async function init() {
 
     let res;
     try {
-        res = await fetch(API_BASE + '/api/paid-course', {
-            headers: { 'Authorization': 'Bearer ' + token }
-        });
+        res = await fetch(API_BASE + '/api/paid-course', { headers: { 'Authorization': 'Bearer ' + token } });
     } catch (e) {
         $('view-loading').innerHTML = `
             <div class="text-5xl">📡</div>
@@ -77,19 +71,12 @@ async function init() {
         return;
     }
 
-    if (res.status === 401) {
-        ['fitbox_token', 'fitbox_user', 'fitbox_email'].forEach(k => {
-            try { localStorage.removeItem(k); } catch (e) {}
-        });
+    if (res.status === 401) {                       // توکن نامعتبر یا منقضی
+        ['fitbox_token', 'fitbox_user', 'fitbox_email'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
         showView('login');
         return;
     }
-
-    if (res.status === 403) {
-        showView('locked');
-        return;
-    }
-
+    if (res.status === 403) { showView('locked'); return; }   // اشتراک فعال ندارد
     if (!res.ok) {
         $('view-loading').innerHTML = '<p class="text-rose-600 text-sm font-bold">خطا در دریافت دوره؛ کمی بعد دوباره امتحان کن.</p>';
         return;
@@ -107,13 +94,8 @@ async function init() {
 // ==========================================
 // رندر
 // ==========================================
-function dietProg() {
-    return data.diet_programs.find(p => p.id === ui.dietId);
-}
-
-function exProg() {
-    return data.exercise_programs.find(p => p.id === ui.exId);
-}
+function dietProg() { return data.diet_programs.find(p => p.id === ui.dietId); }
+function exProg() { return data.exercise_programs.find(p => p.id === ui.exId); }
 
 function mealsDoneToday() {
     const p = dietProg();
@@ -122,10 +104,7 @@ function mealsDoneToday() {
     const done = day.meals.filter(m => progress.meals[`${p.id}|${todayIdx}|${m.id}`]).length;
     return [done, day.meals.length];
 }
-
-function exDoneOf(p) {
-    return (progress.ex[p.id] || []).filter(i => i < p.exercises.length);
-}
+function exDoneOf(p) { return (progress.ex[p.id] || []).filter(i => i < p.exercises.length); }
 
 function renderAll() {
     renderHero();
@@ -139,24 +118,17 @@ function renderAll() {
 // ----- بنر و اعتبار -----
 function renderHero() {
     $('hero-name').textContent = data.name;
-    $('hero-date').textContent = new Date().toLocaleDateString('fa-IR', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long'
-    });
+    $('hero-date').textContent = new Date().toLocaleDateString('fa-IR', { weekday: 'long', day: 'numeric', month: 'long' });
 
     $('hero-subs').innerHTML = data.subscriptions.map(s =>
         `<span class="inline-flex items-center gap-1.5 bg-white/10 border border-white/10 text-xs font-bold px-3 py-1.5 rounded-full"><span>${esc(s.icon)}</span><span>${esc(s.title)}</span></span>`
     ).join('');
 
-    const main = data.subscriptions.reduce((a, b) =>
-        (b.expires_at > a.expires_at ? b : a)
-    );
-
+    // طولانی‌ترین اشتراک فعال را نشان می‌دهیم
+    const main = data.subscriptions.reduce((a, b) => (b.expires_at > a.expires_at ? b : a));
     const left = Math.max(0, Math.ceil((main.expires_at - data.now) / 86400));
     const total = Math.max(1, main.expires_at - main.created_at);
     const used = Math.min(1, Math.max(0, (data.now - main.created_at) / total));
-
     $('days-left').textContent = fa(left);
     $('days-bar').style.width = Math.round(used * 100) + '%';
     $('days-hint').textContent = 'تا ' + new Date(main.expires_at * 1000).toLocaleDateString('fa-IR') + ' فعال است';
@@ -165,24 +137,18 @@ function renderHero() {
 function statCard(icon, label, value, sub) {
     return `<div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-4 flex items-center gap-3">
         <div class="w-11 h-11 shrink-0 rounded-xl bg-emerald-50 flex items-center justify-center text-xl">${icon}</div>
-        <div class="min-w-0">
-            <div class="text-[11px] text-slate-400 font-bold">${label}</div>
-            <div class="font-black text-slate-800 text-sm truncate">${value}</div>
-            ${sub ? `<div class="text-[10px] text-slate-400">${sub}</div>` : ''}
-        </div>
-    </div>`;
+        <div class="min-w-0"><div class="text-[11px] text-slate-400 font-bold">${label}</div>
+        <div class="font-black text-slate-800 text-sm truncate">${value}</div>
+        ${sub ? `<div class="text-[10px] text-slate-400">${sub}</div>` : ''}</div></div>`;
 }
 
 function renderStats() {
     const dp = dietProg();
     const [md, mt] = mealsDoneToday();
     const day = dp ? dp.days[todayIdx] : null;
-    const exTotal = data.has_exercise
-        ? data.exercise_programs.reduce((n, p) => n + p.exercises.length, 0)
-        : 0;
-    const exDone = data.has_exercise
-        ? data.exercise_programs.reduce((n, p) => n + exDoneOf(p).length, 0)
-        : 0;
+    const ep = exProg();
+    const exTotal = data.has_exercise ? data.exercise_programs.reduce((n, p) => n + p.exercises.length, 0) : 0;
+    const exDone = data.has_exercise ? data.exercise_programs.reduce((n, p) => n + exDoneOf(p).length, 0) : 0;
 
     $('today-stats').innerHTML = [
         statCard('📅', 'امروز', esc(dp ? dp.days[todayIdx].day : ''), 'برنامه روز جاری'),
@@ -190,7 +156,7 @@ function renderStats() {
         statCard('⚡', 'کالری امروز', day ? `${fa(day.kcal)} kcal` : '—', 'تقریبی'),
         data.has_exercise
             ? statCard('🏋️', 'حرکات امروز', `${fa(exDone)} از ${fa(exTotal)}`, 'در هر ۳ دوره')
-            : statCard('🔒', 'حرکات پیشرفته', 'قفل', 'با دوره جامع باز می‌شود')
+            : statCard('🔒', 'حرکات پیشرفته', 'قفل', 'با دوره جامع باز می‌شود'),
     ].join('');
 }
 
@@ -201,18 +167,14 @@ function renderMainTabs() {
         const cls = active
             ? 'border-emerald-500 bg-emerald-50/70 text-emerald-900 ring-2 ring-emerald-500/20 shadow-sm'
             : 'border-slate-200 bg-white text-slate-600 hover:border-emerald-300';
-
         return `<button type="button" data-tab="${id}" aria-pressed="${active}" class="border-2 rounded-2xl p-3.5 text-right transition cursor-pointer ${cls}">
             <div class="font-bold text-sm">${icon} ${title} ${locked ? '🔒' : ''}</div>
-            <div class="text-[11px] opacity-70 mt-0.5">${sub}</div>
-        </button>`;
+            <div class="text-[11px] opacity-70 mt-0.5">${sub}</div></button>`;
     };
-
     $('main-tabs').innerHTML =
         tab('diet', '🥗', 'برنامه غذایی', `${fa(data.diet_programs.length)} سری ۷ روزه`, false) +
         tab('exercise', '🏋️', 'حرکات پیشرفته', data.has_exercise ? `${fa(data.exercise_programs.length)} دوره ۴ هفته‌ای` : 'ویژه دوره جامع', !data.has_exercise);
 }
-
 function applyTab() {
     $('panel-diet').classList.toggle('hidden', ui.tab !== 'diet');
     $('panel-exercise').classList.toggle('hidden', ui.tab !== 'exercise');
@@ -250,8 +212,7 @@ function renderDietDetail() {
     const dayTabs = p.days.map((d, i) => {
         const isActive = i === ui.dietDay;
         return `<button type="button" data-day="${i}" class="shrink-0 min-w-[5rem] relative font-bold py-2.5 px-3 rounded-xl text-xs transition cursor-pointer ${isActive ? 'bg-emerald-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'}">
-            ${esc(d.day)}${i === todayIdx ? '<span class="block text-[9px] font-bold ' + (isActive ? 'text-emerald-100' : 'text-orange-500') + '">امروز</span>' : ''}
-        </button>`;
+            ${esc(d.day)}${i === todayIdx ? '<span class="block text-[9px] font-bold ' + (isActive ? 'text-emerald-100' : 'text-orange-500') + '">امروز</span>' : ''}</button>`;
     }).join('');
 
     const meals = day.meals.map(m => {
@@ -264,10 +225,10 @@ function renderDietDetail() {
                     <span class="text-[11px] font-bold text-orange-600 bg-orange-50 rounded-full px-2 py-0.5 whitespace-nowrap">${fa(m.kcal)} kcal</span>
                 </div>
                 <p class="text-sm leading-relaxed mt-1.5 ${done ? 'text-slate-500 line-through decoration-emerald-400' : 'text-slate-800'} font-medium">${esc(m.title)}</p>
-            </div>
-        </label>`;
+            </div></label>`;
     }).join('');
-        $('diet-detail').innerHTML = `
+
+    $('diet-detail').innerHTML = `
     <div class="grid lg:grid-cols-3 gap-6 items-start">
         <div class="lg:col-span-2 space-y-5 min-w-0">
             <div class="bg-white rounded-3xl border border-slate-100 shadow-md p-6">
@@ -334,7 +295,6 @@ function exerciseCard(p, ex, i) {
             <span class="w-6 h-6 shrink-0 rounded-full bg-emerald-100 text-emerald-700 text-xs font-black flex items-center justify-center mt-0.5">${fa(k + 1)}</span>
             <span class="text-slate-700 text-sm leading-relaxed">${esc(s)}</span>
         </li>`).join('');
-
     const timerLabel = ex.hold ? `⏱ تایمر ${fa(ex.hold)} ثانیه${ex.perSide ? ' (هر طرف)' : ''}` : '';
     const timerBtn = ex.hold ? `<button type="button" data-timer="${i}" data-label="${timerLabel}" class="timer-btn bg-slate-900 hover:bg-slate-700 text-white font-bold px-5 py-3 rounded-2xl text-sm transition cursor-pointer">${timerLabel}</button>` : '';
     const done = exDoneOf(p).includes(i);
@@ -374,48 +334,33 @@ function exerciseCard(p, ex, i) {
     </article>`;
 }
 
-// ویدیو: فایل را در courses/pro/videos/ با نام «شناسه-شماره» بگذار
+// ویدیو: فایل را در courses/pro/videos/ با نام «شناسه-شماره» بگذار؛ مثلاً adv-neck-1.mp4
 function mountMedia(p, ex, i) {
     const box = $('media-' + i);
     if (!box) return;
-
     if (ex.embed) {
         const f = document.createElement('iframe');
-        f.src = ex.embed;
-        f.title = ex.name;
-        f.allowFullscreen = true;
-        f.setAttribute('loading', 'lazy');
+        f.src = ex.embed; f.title = ex.name; f.allowFullscreen = true; f.setAttribute('loading', 'lazy');
         f.className = 'absolute inset-0 w-full h-full border-0 bg-black';
         box.appendChild(f);
         box.querySelector('.video-placeholder').classList.add('hidden');
         return;
     }
-
     const base = `videos/${p.id}-${i + 1}`;
     const urls = ex.video ? [ex.video] : [base + '.mp4', base + '.webm'];
-
     const tryNext = k => {
-        if (k >= urls.length) {
-            mountImage(box, p, ex, i);
-            return;
-        }
-
+        if (k >= urls.length) { mountImage(box, p, ex, i); return; }   // ویدیو نبود: عکس
         const v = document.createElement('video');
-        v.controls = true;
-        v.preload = 'metadata';
-        v.playsInline = true;
+        v.controls = true; v.preload = 'metadata'; v.playsInline = true;
         v.className = 'absolute inset-0 w-full h-full object-contain bg-black';
-
         v.addEventListener('loadedmetadata', () => {
             if (!box.isConnected) return;
             box.querySelector('.video-placeholder').classList.add('hidden');
             box.appendChild(v);
         });
-
         v.addEventListener('error', () => tryNext(k + 1));
         v.src = urls[k];
     };
-
     tryNext(0);
 }
 
@@ -435,14 +380,12 @@ function renderExercise() {
         </div>`;
         return;
     }
-
     $('exercise-locked').classList.add('hidden');
     $('exercise-open').classList.remove('hidden');
 
     $('ex-program-cards').innerHTML = data.exercise_programs.map((p, i) => {
         const active = p.id === ui.exId;
         const n = exDoneOf(p).length;
-
         return `<button type="button" data-ex="${p.id}" aria-pressed="${active}"
             class="pc-card pc-rise text-right bg-white rounded-3xl border-2 p-5 cursor-pointer ${active ? 'border-emerald-500 ring-2 ring-emerald-500/20 shadow-lg' : 'border-slate-100 hover:border-emerald-300 shadow-md'}" style="animation-delay:${i * 70}ms">
             <div class="flex items-center justify-between gap-2 mb-3">
@@ -465,12 +408,11 @@ function renderExercise() {
 
     renderExerciseDetail();
 }
+
 function renderExerciseDetail() {
     const p = exProg();
     if (!p) return;
-
     stopTimer();
-
     $('ex-detail').innerHTML = `
         <div class="bg-white rounded-3xl border border-slate-100 shadow-md p-6 md:p-8">
             <div class="grid md:grid-cols-5 gap-6">
@@ -492,7 +434,6 @@ function renderExerciseDetail() {
             <span class="text-xs font-bold text-slate-500" id="ex-progress-text"></span>
         </div>
         <div id="ex-list" class="space-y-6">${p.exercises.map((ex, i) => exerciseCard(p, ex, i)).join('')}</div>`;
-
     p.exercises.forEach((ex, i) => mountMedia(p, ex, i));
     updateExProgress();
 }
@@ -503,101 +444,55 @@ function updateExProgress() {
     if (p && el) el.textContent = `پیشرفت امروز: ${fa(exDoneOf(p).length)} از ${fa(p.exercises.length)}`;
 }
 
-// ==========================================
-// نمایش عکس حرکات دوره Pro - اصلاح‌شده
-// ==========================================
+// عکس حرکت: images/شناسه-شماره.jpg (مثلاً images/adv-neck-3.jpg)
 function mountImage(box, p, ex, i) {
     const img = new Image();
-
     img.alt = 'آموزش تصویری ' + ex.name;
     img.className = 'block w-full h-auto rounded-2xl';
-
-    // شناسه‌های برنامه Pro به نام واقعی عکس‌ها تبدیل می‌شوند
-    const imageIds = {
-        'adv-neck': 'neck',
-        'adv-back': 'back',
-        'adv-knee': 'knee'
-    };
-
-    const imageId = imageIds[p.id] || p.id;
-
-    const imagePath = ex.image || `images/${imageId}-${i + 1}.jpg`;
-
     img.addEventListener('load', () => {
         if (!box.isConnected) return;
-
-        const link = document.createElement('a');
+        const link = document.createElement('a');   // برای دیدن عکس در اندازه کامل
         link.href = img.src;
         link.target = '_blank';
         link.className = 'block w-full';
         link.appendChild(img);
-
-        box.classList.remove(
-            'bg-slate-900',
-            'aspect-video',
-            'md:aspect-auto',
-            'md:min-h-[320px]'
-        );
-
+        // کادر به‌اندازه خود عکس می‌شود تا نوشته‌های روی عکس بریده یا ریز نشوند
+        box.classList.remove('bg-slate-900', 'aspect-video', 'md:aspect-auto', 'md:min-h-[320px]');
         box.classList.add('bg-white', 'flex', 'items-center', 'p-3');
         box.replaceChildren(link);
     });
-
-    img.addEventListener('error', () => {
-        console.error('تصویر پیدا نشد:', imagePath);
-    });
-
-    img.src = imagePath;
+    img.src = ex.image || `images/${p.id}-${i + 1}.jpg`;
 }
 
 // ---------- تایمر ----------
 let timer = null;
-
 function stopTimer() {
     if (!timer) return;
-
     clearInterval(timer.id);
-
     if (timer.btn.isConnected) {
         timer.btn.textContent = timer.btn.dataset.label;
         timer.btn.classList.remove('bg-orange-500');
         timer.btn.classList.add('bg-slate-900');
     }
-
     timer = null;
 }
-
 function startTimer(btn, seconds) {
-    if (timer && timer.btn === btn) {
-        stopTimer();
-        return;
-    }
-
+    if (timer && timer.btn === btn) { stopTimer(); return; }
     stopTimer();
-
     let left = seconds;
-
     btn.classList.remove('bg-slate-900');
     btn.classList.add('bg-orange-500');
     btn.textContent = `⏳ ${fa(left)} ثانیه (برای توقف بزن)`;
-
     const id = setInterval(() => {
         left -= 1;
-
-        if (left > 0) {
-            btn.textContent = `⏳ ${fa(left)} ثانیه (برای توقف بزن)`;
-            return;
-        }
-
+        if (left > 0) { btn.textContent = `⏳ ${fa(left)} ثانیه (برای توقف بزن)`; return; }
         clearInterval(id);
         btn.textContent = '✅ تمام شد! آفرین';
-
         setTimeout(() => {
             if (timer && timer.id === id) stopTimer();
             else if (btn.isConnected) btn.textContent = btn.dataset.label;
         }, 2500);
     }, 1000);
-
     timer = { id, btn };
 }
 
@@ -608,47 +503,24 @@ document.addEventListener('click', e => {
     if (!data) return;
 
     const tab = e.target.closest('[data-tab]');
-    if (tab) {
-        ui.tab = tab.dataset.tab;
-        applyTab();
-        return;
-    }
+    if (tab) { ui.tab = tab.dataset.tab; applyTab(); return; }
 
     const diet = e.target.closest('[data-diet]');
-    if (diet) {
-        ui.dietId = diet.dataset.diet;
-        ui.dietDay = todayIdx;
-        renderDiet();
-        renderStats();
-        return;
-    }
+    if (diet) { ui.dietId = diet.dataset.diet; ui.dietDay = todayIdx; renderDiet(); renderStats(); return; }
 
     const day = e.target.closest('[data-day]');
-    if (day) {
-        ui.dietDay = Number(day.dataset.day);
-        renderDietDetail();
-        return;
-    }
+    if (day) { ui.dietDay = Number(day.dataset.day); renderDietDetail(); return; }
 
     const exSel = e.target.closest('[data-ex]');
-    if (exSel) {
-        ui.exId = exSel.dataset.ex;
-        renderExercise();
-        return;
-    }
+    if (exSel) { ui.exId = exSel.dataset.ex; renderExercise(); return; }
 
     const doneBtn = e.target.closest('[data-done]');
     if (doneBtn) {
-        const p = exProg();
-        const i = Number(doneBtn.dataset.done);
+        const p = exProg(), i = Number(doneBtn.dataset.done);
         const set = new Set(exDoneOf(p));
-
-        if (set.has(i)) set.delete(i);
-        else set.add(i);
-
+        if (set.has(i)) set.delete(i); else set.add(i);
         progress.ex[p.id] = [...set].sort((a, b) => a - b);
         saveProgress();
-
         const y = window.scrollY;
         renderExercise();
         renderStats();
@@ -657,21 +529,15 @@ document.addEventListener('click', e => {
     }
 
     const timerBtn = e.target.closest('[data-timer]');
-    if (timerBtn) {
-        startTimer(timerBtn, exProg().exercises[Number(timerBtn.dataset.timer)].hold);
-    }
+    if (timerBtn) startTimer(timerBtn, exProg().exercises[Number(timerBtn.dataset.timer)].hold);
 });
 
 document.addEventListener('change', e => {
     const box = e.target.closest('[data-meal]');
     if (!box || !data) return;
-
     const p = dietProg();
     const key = `${p.id}|${ui.dietDay}|${box.dataset.meal}`;
-
-    if (box.checked) progress.meals[key] = true;
-    else delete progress.meals[key];
-
+    if (box.checked) progress.meals[key] = true; else delete progress.meals[key];
     saveProgress();
     renderDietDetail();
     renderStats();
