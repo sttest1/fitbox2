@@ -461,7 +461,10 @@ function mountImage(box, p, ex, i) {
         box.classList.add('bg-white', 'flex', 'items-center', 'p-3');
         box.replaceChildren(link);
     });
-    img.src = ex.image || `images/${p.id}-${i + 1}.jpg`;
+    // برنامه‌ی کور: استفاده از عکس‌های adv-back که حرکتشان همین است (شماره حرکت: شماره عکس)
+    const coreImages = { 1: 1, 2: 3, 5: 2, 6: 5 };
+    const back = p.id === 'adv-core' && coreImages[i + 1];
+    img.src = ex.image || (back ? `images/adv-back-${back}.jpg` : `images/${p.id}-${i + 1}.jpg`);
 }
 
 // ---------- تایمر ----------
