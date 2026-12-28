@@ -349,7 +349,7 @@ function mountMedia(p, ex, i) {
     const base = `videos/${p.id}-${i + 1}`;
     const urls = ex.video ? [ex.video] : [base + '.mp4', base + '.webm'];
     const tryNext = k => {
-        if (k >= urls.length) return;
+        if (k >= urls.length) { mountImage(box, p, ex, i); return; }   // ویدیو نبود: عکس
         const v = document.createElement('video');
         v.controls = true; v.preload = 'metadata'; v.playsInline = true;
         v.className = 'absolute inset-0 w-full h-full object-contain bg-black';
@@ -442,6 +442,26 @@ function updateExProgress() {
     const p = exProg();
     const el = $('ex-progress-text');
     if (p && el) el.textContent = `پیشرفت امروز: ${fa(exDoneOf(p).length)} از ${fa(p.exercises.length)}`;
+}
+
+// عکس حرکت: images/شناسه-شماره.jpg (مثلاً images/adv-neck-3.jpg)
+function mountImage(box, p, ex, i) {
+    const img = new Image();
+    img.alt = 'آموزش تصویری ' + ex.name;
+    img.className = 'block w-full h-auto rounded-2xl';
+    img.addEventListener('load', () => {
+        if (!box.isConnected) return;
+        const link = document.createElement('a');   // برای دیدن عکس در اندازه کامل
+        link.href = img.src;
+        link.target = '_blank';
+        link.className = 'block w-full';
+        link.appendChild(img);
+        // کادر به‌اندازه خود عکس می‌شود تا نوشته‌های روی عکس بریده یا ریز نشوند
+        box.classList.remove('bg-slate-900', 'aspect-video', 'md:aspect-auto', 'md:min-h-[320px]');
+        box.classList.add('bg-white', 'flex', 'items-center', 'p-3');
+        box.replaceChildren(link);
+    });
+    img.src = ex.image || `images/${p.id}-${i + 1}.jpg`;
 }
 
 // ---------- تایمر ----------
