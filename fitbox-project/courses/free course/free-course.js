@@ -1,4 +1,3 @@
-@@ -1,217 +1,217 @@
 // ==========================================
 // مدیریت صفحه انتخاب دوره رایگان و صفحه اختصاصی هر دوره
 // ==========================================
@@ -212,12 +211,20 @@ function mountMedia(c, ex, i) {
     const urls = ex.video ? [ex.video] : [base + '.mp4', base + '.webm'];
 
     const tryNext = k => {
-        if (k >= urls.length) return;
         if (k >= urls.length) { mountImage(box, c, ex, i); return; }   // ویدیو نبود: عکس
         const v = document.createElement('video');
         v.controls = true;
         v.preload = 'metadata';
-@@ -228,174 +228,194 @@
+        v.playsInline = true;
+        v.className = 'absolute inset-0 w-full h-full object-contain bg-black';
+        v.addEventListener('loadedmetadata', () => {
+            if (!box.isConnected) return;
+            box.querySelector('.video-placeholder').classList.add('hidden');
+            box.appendChild(v);
+        });
+        v.addEventListener('error', () => tryNext(k + 1));
+        v.src = urls[k];
+    };
     tryNext(0);
 }
 
