@@ -1,6 +1,7 @@
 // ==========================================
 // مدیریت صفحه انتخاب دوره رایگان و صفحه اختصاصی هر دوره
 // ==========================================
+const API_BASE = 'https://fitbox.pythonanywhere.com';
 const fa = n => Number(n).toLocaleString('fa-IR');
 const PROGRESS_KEY = 'fitbox_free_progress';
 const RING_LENGTH = 263.9;
